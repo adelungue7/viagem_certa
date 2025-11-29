@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Viagem Certa</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row between center">
+      <a class="logo" href="./index.html">Viagem Certa</a>
+      <nav class="nav">
+        <a href="./index.html">Início</a>
+        <a href="./reservations.html">Reservas</a>
+        <a href="./admin.html">Admin</a>
+        <a class="active" href="./login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" style="max-width:520px;margin-inline:auto">
+      <h2>Login</h2>
+      <p class="muted">Faça login para personalizar sua experiência.</p>
+      <form id="loginForm" class="grid form-grid">
+        <div>
+          <label for="name">Nome</label>
+          <input id="name" class="input" required placeholder="Seu nome" />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" class="input" type="email" required placeholder="voce@exemplo.com" />
+        </div>
+        <div>
+          <label for="password">Senha</label>
+          <input id="password" class="input" type="password" required placeholder="Crie uma senha simples" />
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Entrar</button>
+        </div>
+      </form>
+      <p id="error" class="muted" style="color:#ef4444;display:none">Preencha corretamente os campos.</p>
+      <p class="small muted">Este login é apenas local (armazenado no navegador via <strong>localStorage</strong>).</p>
+    </section>
+  </main>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/login.js"></script>
+</body>
+</html>

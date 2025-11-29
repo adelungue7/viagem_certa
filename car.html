@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detalhes do Carro - Viagem Certa</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row between center">
+      <a class="logo" href="./index.html">Viagem Certa</a>
+      <nav class="nav">
+        <a href="./index.html" class="active">Início</a>
+        <a href="./reservations.html">Reservas</a>
+        <a href="./admin.html">Admin</a>
+        <a href="./login.html">Login</a>
+      </nav>
+      <div class="controls row gap-sm">
+        <label class="sr-only" for="currency">Moeda</label>
+        <select id="currency" class="select">
+          <option value="BRL">BRL (R$)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="carDetails" class="grid" style="grid-template-columns:1.2fr .8fr;gap:1.2rem"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container row between center">
+      <small>© <span id="year"></span> Viagem Certa</small>
+      <small>ViaCEP + Frankfurter API</small>
+    </div>
+  </footer>
+
+  <script src="./js/storage.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/user.js"></script>
+  <script src="./js/car.js"></script>
+</body>
+</html>

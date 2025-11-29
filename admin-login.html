@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login Admin - Viagem Certa</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row between center">
+      <a class="logo" href="./index.html">Viagem Certa</a>
+      <nav class="nav">
+        <a href="./index.html">Início</a>
+        <a href="./reservations.html">Reservas</a>
+        <a class="active" href="#">Admin</a>
+        <a href="./login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" style="max-width:500px;margin-inline:auto">
+      <h2>Área Administrativa</h2>
+      <p class="muted">Digite a senha para acessar o painel.</p>
+      <form id="loginForm" class="grid" style="grid-template-columns:1fr auto;align-items:end">
+        <div>
+          <label for="password">Senha</label>
+          <input id="password" class="input" type="password" placeholder="Ex.: admin123" required />
+        </div>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+      <p id="error" class="muted" style="color:#ef4444;display:none">Senha incorreta. Tente novamente.</p>
+      <p class="small muted">Dica: senha padrão é <strong>admin123</strong> (definida no código).</p>
+    </section>
+  </main>
+
+  <script src="./js/storage.js"></script>
+  <script>
+    // Admin login flow
+    // - Verifica se já está logado (localStorage isAdmin=true). Se sim, vai direto para admin.
+    // - Senha fixa "admin123" (apenas para trabalho acadêmico; não usar em produção).
+    // - Ao logar, grava a flag no localStorage e redireciona.
+    (function(){
+      if(StorageLF.isAdmin()){
+        location.replace('admin.html');
+        return;
+      }
+      const form = document.getElementById('loginForm');
+      const error = document.getElementById('error');
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const pass = document.getElementById('password').value;
+        const OK = pass === 'admin123'; // senha fixa para o trabalho
+        if(OK){
+          StorageLF.setAdmin(true);
+          location.replace('admin.html');
+        }else{
+          error.style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

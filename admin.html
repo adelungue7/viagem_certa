@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - Viagem Certa</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row between center">
+      <a class="logo" href="./index.html">Viagem Certa</a>
+      <nav class="nav">
+        <a href="./index.html">Início</a>
+        <a href="./reservations.html">Reservas</a>
+        <a class="active" href="./admin.html">Admin</a>
+        <a href="./login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Cadastrar novo carro</h2>
+      <form id="carForm" class="grid form-grid">
+        <div>
+          <label for="name">Nome/Modelo</label>
+          <input id="name" class="input" required placeholder="Ex.: HB20 Comfort" />
+        </div>
+        <div>
+          <label for="brand">Marca</label>
+          <input id="brand" class="input" required placeholder="Ex.: Hyundai" />
+        </div>
+        <div>
+          <label for="category">Categoria</label>
+          <select id="category" class="select" required>
+            <option>Sedan</option>
+            <option>SUV</option>
+            <option>Hatch</option>
+            <option>Pickup</option>
+            <option>Elétrico</option>
+          </select>
+        </div>
+        <div>
+          <label for="price">Preço/dia (BRL)</label>
+          <input id="price" type="number" min="0" step="0.01" class="input" required />
+        </div>
+        <div>
+          <label for="seats">Lugares</label>
+          <input id="seats" type="number" min="1" class="input" required />
+        </div>
+        <div>
+          <label for="transmission">Câmbio</label>
+          <select id="transmission" class="select" required>
+            <option>Automático</option>
+            <option>Manual</option>
+          </select>
+        </div>
+        <div>
+          <label for="fuel">Combustível</label>
+          <select id="fuel" class="select" required>
+            <option>Flex</option>
+            <option>Gasolina</option>
+            <option>Diesel</option>
+            <option>Elétrico</option>
+          </select>
+        </div>
+        <div class="col-span-2">
+          <label for="image">URL da imagem</label>
+          <input id="image" class="input" required placeholder="Cole o link da imagem (https://...)" />
+        </div>
+        <div class="col-span-2">
+          <label for="description">Descrição</label>
+          <textarea id="description" class="input" rows="3" placeholder="Ar-condicionado, 4 portas, multimídia..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Adicionar carro</button>
+        </div>
+      </form>
+      <p class="muted small">As imagens são carregadas por link, sem upload.</p>
+    </section>
+
+    <section>
+      <h2>Carros cadastrados</h2>
+      <div id="carsTable" class="card table"></div>
+    </section>
+  </main>
+
+  <!-- Guard: protege a rota admin via localStorage e redireciona para login -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/user.js"></script>
+  <script src="./js/admin.guard.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>
